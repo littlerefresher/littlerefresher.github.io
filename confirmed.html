@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Email confirmed — Little Refresher</title>
-<style>
-:root{--orange:#EA580C;--violet:#6D28D9;--ink:#1f2430;--muted:#68707d;--line:#e8ebf0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-.wrap{max-width:560px;margin:0 auto;padding:40px 20px;text-align:center}
-img{width:140px;height:auto}
-h1{font-size:28px;margin:14px 0 8px}
-p{color:var(--muted);font-size:16px}
-.tick{width:54px;height:54px;margin:18px auto 0;border-radius:50%;background:#f3efff;color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
-.tick.bad{background:#fff1e8;color:var(--orange)}
-a{color:var(--violet);font-weight:650;text-decoration:none}
-footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:#767d89;font-size:14px}
+<style>:root{--orange:#EA580C;--violet:#6D28D9;--violet-deep:#4C1D95;--violet-soft:#F3EFFF;--ink:#1F2430;--muted:#68707D;--line:#E8EBF0;--bg:#FAFAFC}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--violet);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.kid{background:var(--violet-soft);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;margin:0 auto}
+.kid img{width:60%;height:auto;display:block}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--muted);font-size:14px;line-height:1.7}
+footer .credit{color:var(--ink)}
+.wrap{max-width:560px;margin:0 auto;padding:56px 22px 40px;text-align:center}
+.kid{width:210px}
+h1{font-size:clamp(32px,6vw,42px);letter-spacing:-.03em;line-height:1.1;margin:26px 0 10px;font-weight:800}
+p{color:var(--muted);font-size:17px}
+.tick{width:54px;height:54px;margin:22px auto 0;border-radius:50%;background:var(--violet-soft);color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.tick.bad{background:#FFF1E8;color:var(--orange)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <img src="assets/kid-holding.png" alt="Little Refresher mascot holding a football">
+  <div class="kid"><img src="kid-holding.png" alt="Little Refresher mascot holding a football"></div>
   <div class="tick" id="icon" aria-hidden="true">✓</div>
   <h1 id="title">Email confirmed</h1>
   <p id="message">Return to Little Refresher and sign in.</p>
   <p>Need help? Email <a href="mailto:littlerefresher.support@gmail.com">littlerefresher.support@gmail.com</a></p>
   <footer>
-    <strong>Created by Doctor Himanshu Rao</strong><br>
+    <p class="credit"><strong>Created by Doctor Himanshu Rao</strong><br>
     D6 Dispensary Ahmedabad<br>
-    Contact: barothimanshu550@gmail.com
+    Contact: barothimanshu550@gmail.com</p>
   </footer>
 </div>
 <script>
