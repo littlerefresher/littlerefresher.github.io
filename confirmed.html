@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed — Little Refresher</title>
+<style>
+:root{--orange:#EA580C;--violet:#6D28D9;--ink:#1f2430;--muted:#68707d;--line:#e8ebf0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px;text-align:center}
+img{width:140px;height:auto}
+h1{font-size:28px;margin:14px 0 8px}
+p{color:var(--muted);font-size:16px}
+.tick{width:54px;height:54px;margin:18px auto 0;border-radius:50%;background:#f3efff;color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.tick.bad{background:#fff1e8;color:var(--orange)}
+a{color:var(--violet);font-weight:650;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:#767d89;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="assets/kid-holding.png" alt="Little Refresher mascot holding a football">
+  <div class="tick" id="icon" aria-hidden="true">✓</div>
+  <h1 id="title">Email confirmed</h1>
+  <p id="message">Return to Little Refresher and sign in.</p>
+  <p>Need help? Email <a href="mailto:littlerefresher.support@gmail.com">littlerefresher.support@gmail.com</a></p>
+  <footer>
+    <strong>Created by Doctor Himanshu Rao</strong><br>
+    D6 Dispensary Ahmedabad<br>
+    Contact: barothimanshu550@gmail.com
+  </footer>
+</div>
+<script>
+(function () {
+  // Supabase may redirect here with tokens in the hash, or with
+  // error / error_code / error_description in hash or query.
+  // Tokens are never displayed, stored, or logged.
+  var params = new URLSearchParams(window.location.search);
+  var hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  var error = params.get('error') || hash.get('error');
+  var errorCode = params.get('error_code') || hash.get('error_code');
+  if (error || errorCode) {
+    document.getElementById('icon').textContent = '!';
+    document.getElementById('icon').classList.add('bad');
+    document.getElementById('title').textContent = 'Confirmation link problem';
+    document.getElementById('message').textContent =
+      'This confirmation link is invalid or has expired. Open Little Refresher, ' +
+      'try signing in, and if needed request a new confirmation email. ' +
+      'If the problem continues, contact support.';
+  }
+  // Remove tokens/params from the address bar and browser history entry.
+  if (window.location.hash || window.location.search) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+})();
+</script>
+</body>
+</html>
